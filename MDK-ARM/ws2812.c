@@ -59,34 +59,29 @@ void WS2812_Matrix_Display(uint8_t row, uint8_t col, uint8_t R, uint8_t G, uint8
   }
 }
 
-void Mode_Random(void)
+/**
+ * 函数：WS2812可变尺寸行列设置
+ * 参数：row:行（相对于指定尺寸屏幕，1-based）
+				 col:列（相对于指定尺寸屏幕，1-based）
+				 R:红色通道
+				 G:绿色通道
+				 B:蓝色通道
+				 size:屏幕尺寸（7、9或11）
+ * 作用：支持7x7、9x9、11x11三种尺寸的屏幕显示，自动居中
+***/
+void WS2812_Matrix_Display_Size(uint8_t row, uint8_t col, uint8_t R, uint8_t G, uint8_t B, uint8_t size)
 {
-	
+  uint8_t offset = (12 - size) / 2;
+  uint8_t physical_row = row + offset;
+  uint8_t physical_col = col + offset;
+  
+  uint32_t indexx = (((physical_row - 1) * 12 + (physical_col - 1)) * (3 * 8));
+  
+  for (uint8_t i = 0; i < 8; i++)
+  {
+		WS2812_RGB_Buff[indexx + i		] = (G & (0x80 >> i)) ? WS_H : WS_L;
+		WS2812_RGB_Buff[indexx + i + 8	] = (R & (0x80 >> i)) ? WS_H : WS_L;
+		WS2812_RGB_Buff[indexx + i + 16	] = (B & (0x80 >> i)) ? WS_H : WS_L;
+  }
 }
 
-void Mode_Line(void)
-{
-	
-}
-
-void Mode_Inward(void)
-{
-	
-}
-
-void Mode_Outward(void)
-{
-	
-}
-
-void WS2812_Display_Mode(uint8_t index)
-{
-	switch (index)
-	{
-		case 0:Mode_Random();break;
-		case 1:Mode_Line();break;
-		case 2:Mode_Inward();break;
-		case 3:Mode_Outward();break;
-		default: break;
-	}
-}

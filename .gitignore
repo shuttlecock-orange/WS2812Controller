@@ -1,0 +1,28 @@
+# Keil MDK-ARM 编译产物
+*.hex
+*.bin
+*.axf
+*.elf
+*.map
+*.o
+*.d
+*.crf
+*.lnp
+*.dep
+*.uvguix.*
+*.uvoptx
+!*.uvprojx
+Objects/
+Listings/
+DebugConfig/
+
+# 构建输出目录
+build/
+output/
+
+# IDE 临时文件
+*.bak
+*.log
+
+# Trae IDE
+.trae/

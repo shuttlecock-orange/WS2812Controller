@@ -34,8 +34,10 @@ ws2812\main.o: ../Core/Inc/i2c.h
 ws2812\main.o: ../Core/Inc/tim.h
 ws2812\main.o: ../Core/Inc/usart.h
 ws2812\main.o: ../Core/Inc/gpio.h
-ws2812\main.o: ../MDK-ARM/ws2812.h
+ws2812\main.o: ../Core/Inc/ws2812.h
 ws2812\main.o: ../MDK-ARM/OLED_IIC_Config.h
 ws2812\main.o: ../MDK-ARM/OLED_Function.h
 ws2812\main.o: ../MDK-ARM/OLED_Front.h
 ws2812\main.o: D:\keil5\Keil5\ARM\ARMCC\Bin\..\include\String.h
+ws2812\main.o: ../MDK-ARM/command.h
+ws2812\main.o: ../MDK-ARM/ws2812.h

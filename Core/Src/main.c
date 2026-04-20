@@ -32,6 +32,7 @@
 #include "OLED_Front.h"
 
 #include "String.h"
+#include "command.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -52,7 +53,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+uint8_t pb1_last_state = 1;
+uint8_t pb1_current_state = 1;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -99,14 +101,15 @@ int main(void)
   /* USER CODE END SysInit */
 
   /* Initialize all configured peripherals */
-  MX_GPIO_Init();
-  MX_DMA_Init();
-  MX_TIM2_Init();
-  MX_I2C1_Init();
-  MX_TIM1_Init();
-  MX_USART1_UART_Init();
+	MX_GPIO_Init();
+	MX_DMA_Init();
+	MX_TIM2_Init();
+	MX_I2C1_Init();
+	MX_TIM1_Init();
+	MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-  WS2812_Init();
+	HAL_TIM_Base_Start_IT(&htim1);
+	WS2812_Init();
 	OLED_Init();  //OLED初始化
 	HAL_TIM_Base_Start_IT(&htim1);
 	OLED_ShowStr(0,0,"LOADING",2);
@@ -114,8 +117,11 @@ int main(void)
 	
 	HAL_UART_Receive_IT(&huart1, &ch, 1);
 	
-	WS2812_Matrix_Display(5, 6, 255, 255, 255);
-	OLED_ShowStr(0,0,"FINISH",2);
+//	WS2812_Matrix_Display(5, 6, 255, 255, 255);
+	OLED_CLS();
+	OLED_ShowStr(0,0,"FINISH ",2);
+	OLED_ShowStr(0,32,"MODE:",2);
+	OLED_ShowStr(0,16,"SIZE:",2);
 //	OLED_DisplayMode(0xA7);
 	
 	
@@ -126,15 +132,37 @@ int main(void)
 	
 	while (1)
   {
+		OLED_ShowInt(40,16,display_state.size,2,2);
+		OLED_ShowInt(40,32,display_state.mode,2,2);
 		if(rx_ready == 1)
 		{
-			rx_ready = 0;  // 清除标志
+			rx_ready = 0;
 			
 			HAL_UART_Transmit(&huart1, (char *)rx_buffer, strlen((char*)rx_buffer), 100);
-			OLED_CLS();
+			OLED_ShowStr(0,0, "          ",2);
 			OLED_ShowStr(0,0, (char *)rx_buffer, 2);
 			rx_buffer[strcspn((char*)rx_buffer, "\r\n")] = 0;
 		}
+		
+		uint8_t cmd_code = Cmd_StrToCode((char*)rx_buffer);
+		if(cmd_code > 0 && is_initialized && !is_started)
+		{
+			is_initialized = 0;
+			WS2812_Display_Mode(cmd_code - 1);
+		}
+		else if(!is_started)
+		{
+			//预览模式
+			WS2812_Preview_Mode();
+		}
+		memset(rx_buffer, 0, sizeof(rx_buffer));
+		
+		pb1_current_state = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_1);
+		if(pb1_last_state == 1 && pb1_current_state == 0)
+		{
+			WS2812_Display_Next();
+		}
+		pb1_last_state = pb1_current_state;
 
     /* USER CODE END WHILE */
 
@@ -183,26 +211,46 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+    if(htim->Instance == TIM1 && !is_started)
+    {
+		uint8_t size = display_state.size;
+		
+		for(int i=0;i<LED_NUM;i++)
+		{
+			WS2812_Set(i,0,0,0);
+		}
+		WS2812_Matrix_Display_Size(1, 1, 25, 25, 25, size);
+		WS2812_Matrix_Display_Size(1, size, 25, 25, 25, size);
+		WS2812_Matrix_Display_Size(size, 1, 25, 25, 25, size);
+		WS2812_Matrix_Display_Size(size, size, 25, 25, 25, size);
+		
+		Light_Next_LED();
+    }
+}
+
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
 	if (huart->Instance == USART1) 
 	{
 		if(ch == '\n' || ch == '\r')
 		{
-				if(rx_index > 0)
-				{
-						rx_buffer[rx_index] = '\r';
-						rx_buffer[rx_index + 1] = '\n';
-						rx_ready = 1;
-				}
-				rx_index = 0;
+			if(rx_index > 0)
+			{
+				rx_buffer[rx_index] = '\r';
+				rx_buffer[rx_index + 1] = '\n';
+				
+				rx_ready = 1;
+			}
+			rx_index = 0;
 		}
 		else
 		{
-				if(rx_index < RX_BUFFER_LEN-1)
-				{
-						rx_buffer[rx_index++] = ch;
-				}
+			if(rx_index < RX_BUFFER_LEN-1)
+			{
+				rx_buffer[rx_index++] = ch;
+			}
 		}
 
 		HAL_UART_Receive_IT(&huart1, &ch, 1);

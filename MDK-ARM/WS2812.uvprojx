@@ -430,6 +430,16 @@
               <FilePath>.\OLED_Front.h</FilePath>
             </File>
             <File>
+              <FileName>command.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\command.h</FilePath>
+            </File>
+            <File>
+              <FileName>command.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\command.c</FilePath>
+            </File>
+            <File>
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Core/Src/main.c</FilePath>
@@ -723,16 +733,6 @@
               <FileName>stm32f1xx_hal_msp.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Core/Src/stm32f1xx_hal_msp.c</FilePath>
-            </File>
-            <File>
-              <FileName>command.cpp</FileName>
-              <FileType>8</FileType>
-              <FilePath>.\command.cpp</FilePath>
-            </File>
-            <File>
-              <FileName>command.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\command.h</FilePath>
             </File>
           </Files>
         </Group>

@@ -1,4 +1,4 @@
-ws2812\command.o: command.cpp
+ws2812\command.o: command.c
 ws2812\command.o: command.h
 ws2812\command.o: ../Core/Inc/main.h
 ws2812\command.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h
@@ -31,3 +31,6 @@ ws2812\command.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h
 ws2812\command.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h
 ws2812\command.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h
 ws2812\command.o: D:\keil5\Keil5\ARM\ARMCC\Bin\..\include\String.h
+ws2812\command.o: ws2812.h
+ws2812\command.o: ../Core/Inc/tim.h
+ws2812\command.o: D:\keil5\Keil5\ARM\ARMCC\Bin\..\include\stdlib.h
