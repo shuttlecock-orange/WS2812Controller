@@ -5,7 +5,7 @@
 WS2812_Display_State_t display_state = {7, 1, 255, 255, 255};
 uint8_t is_started = 0;
 
-static uint16_t current_led_index = 0;
+uint16_t current_led_index = 0;
 static uint8_t led_order[MAX_LED_COUNT];
 uint8_t is_initialized = 0;
 
@@ -101,7 +101,9 @@ void Light_Next_LED(void)
     
     if(current_led_index >= (uint16_t)(size * size))
     {
-        current_led_index = 0;
+		current_led_index = 0;
+        is_started = 0;
+		Mode_Init();
     }
     
     uint8_t led_num = led_order[current_led_index];

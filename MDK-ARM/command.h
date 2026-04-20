@@ -38,6 +38,7 @@ typedef struct {
 extern WS2812_Display_State_t display_state;
 extern uint8_t is_started;
 extern uint8_t is_initialized;
+extern uint16_t current_led_index;
 
 void Mode_Init(void);
 void Mode_Random(void);

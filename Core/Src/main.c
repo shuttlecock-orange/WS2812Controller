@@ -120,8 +120,9 @@ int main(void)
 //	WS2812_Matrix_Display(5, 6, 255, 255, 255);
 	OLED_CLS();
 	OLED_ShowStr(0,0,"FINISH ",2);
-	OLED_ShowStr(0,32,"MODE:",2);
 	OLED_ShowStr(0,16,"SIZE:",2);
+	OLED_ShowStr(0,32,"MODE:",2);
+	OLED_ShowStr(0,48,"IND:",2);
 //	OLED_DisplayMode(0xA7);
 	
 	
@@ -134,6 +135,7 @@ int main(void)
   {
 		OLED_ShowInt(40,16,display_state.size,2,2);
 		OLED_ShowInt(40,32,display_state.mode,2,2);
+		OLED_ShowInt(40,48,current_led_index,2,2);
 		if(rx_ready == 1)
 		{
 			rx_ready = 0;
